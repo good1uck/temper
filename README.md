@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/assets/temper-hero.jpg" alt="Temper（回火）" width="100%" />
+  <img src="docs/assets/temper-hero.jpg" alt="Temper" width="100%" />
 </p>
 
-<h1 align="center">Temper（回火）</h1>
+<h1 align="center">Temper</h1>
 
 <p align="center">
-  <strong>把跑通但杂乱的 AI 项目，淬火回火成跨宿主、带硬门禁的 Agent 原生垂类套件仓库。</strong>
+  <strong>Compile messy, battle-tested AI projects into cross-host, gate-enforced Agent-native Domain Kits.</strong>
 </p>
 
 <p align="center">
@@ -15,81 +15,92 @@
   <img src="https://img.shields.io/badge/License-MIT-6E7681?style=flat-square" alt="MIT License" />
 </p>
 
+<p align="center">
+  English | <a href="README_ZH.md">简体中文</a>
+</p>
+
 ---
 
-`Temper` 是一个自举（Self-Hosting）的 **元套件仓库（Meta-Kit）**。它不依赖任何付费 LLM API，不绑死特定 Agent 客户端，通过 **“薄入口 Skill + 模块化手册（Playbooks） + 确定性 CLI 门禁（Core） + 5 大工作流原型（Archetypes）”**，让任意 Coding Agent（Claude Code、Copilot CLI、Codex、OpenCode、豆包工作台、Orca 等）帮你完成经验提纯与仓库编译。
+Temper is a self-hosting **Meta-Kit**. No paid LLM API. No lock-in to a particular agent client. A **Thin Skill Entrypoint**, modular playbooks, deterministic CLI gates, and five workflow archetypes let any coding agent — Claude Code, Copilot CLI, Codex, OpenCode, Doubao Workbench, Orca, and the rest — distill hard-won project experience and compile it into an **Agent-native Domain Kit**. The result is Repo-as-Workflow: the repository *is* the workflow.
 
-## 为什么叫 Temper（回火）？
+## Why Temper?
 
-热处理工艺里，只硬化会变脆，**回火（Temper）** 是在锁住硬度的同时保留韧性：
-- **外壳极硬**：用确定性脚本、文件契约和退出码门禁（Quality Gate）兜住下限，杜绝模型偷懒与幻觉。
-- **内芯柔韧**：用按需加载的模块化 Markdown 手册指导大模型临场拆解与创作，保留泛化能力。
+In heat treatment, hardening alone makes steel brittle. **Temper** locks in hardness without giving up toughness:
 
-## 仓库结构
+- **Hard shell**: deterministic scripts, file contracts, and exit-code quality gates hold the floor. Models cannot skip work or hallucinate past a gate.
+- **Resilient core**: on-demand modular Markdown playbooks guide the model through live decomposition and drafting, so generalization stays intact.
+
+Hard shell, resilient core.
+
+## Repository layout
 
 ```text
 temper/
-├── AGENTS.md                        # 总控路由（定义 Init 沉淀 & Evolve 演进双状态机）
-├── docs/assets/temper-hero.jpg      # README 首屏视觉主图（2:1 宽幅）
-├── plugin/skills/temper/SKILL.md    # 极薄入口层（<80行，仅负责唤醒与移交）
-├── playbooks/                       # 核心方法论手册（渐进式披露，按阶段读取）
-│   ├── AUDIT.md                     # 阶段1：伤疤考古与资产盘点
-│   ├── DESIGN.md                    # 阶段2：分层架构与原型选型
-│   ├── SINK.md                      # 阶段3：将口头 Prompt 下沉为 CLI 与硬门禁
-│   ├── VERIFY.md                    # 阶段4：三梯度净室冷启动验收
-│   └── EVOLVE.md                    # 增量模式：新坑反哺母仓与规则裁剪
-├── core/                            # 纯 Python 3 零依赖元工具链
-│   ├── scaffold.py                  # 从 5 大原型一键生成目标垂类套件骨架
-│   ├── lint_kit.py                  # 元硬门禁1：去脏扫描、防臃肿、死链/图链与结构校验
-│   ├── check_cli_contract.py        # 元硬门禁2：脚本 CLI 帮助与失败非0退出码测试
-│   └── cold_start_sandbox.py        # 净室沙盒生成器（物理隔离原项目上下文）
-└── archetypes/                      # 5 大工作流架构原型模板
-    ├── 01-interactive-studio/       # 交互式工作室流（创意/视听/多模态）
-    ├── 02-headless-pipeline/        # 无人值守自动化产线（批处理/内容雷达）
-    ├── 03-code-factory/             # 软件与互动产品工厂（应用/插件/小游戏）
-    ├── 04-research-synthesis/       # 情报与深度研报引擎（选品/数据/调研）
-    └── 05-audit-hardening/          # 合规、重构与安全审计套件（审查/脱敏/迁移）
+├── README.md                        # English entry
+├── README_ZH.md                     # Full Chinese mirror
+├── AGENTS.md                        # Master router (Init distill & Evolve state machines)
+├── docs/assets/temper-hero.jpg      # README hero image (2:1 wide)
+├── plugin/skills/temper/SKILL.md    # Thin Skill Entrypoint (<80 lines; wake and hand off only)
+├── playbooks/                       # Core methodology (progressive disclosure, load by stage)
+│   ├── AUDIT.md                     # Stage 1: Scar Archaeology and asset inventory
+│   ├── DESIGN.md                    # Stage 2: Layered architecture and archetype selection
+│   ├── SINK.md                      # Stage 3: Sink-to-Gate — oral prompts become CLI hard gates
+│   ├── VERIFY.md                    # Stage 4: Three-gradient Clean-Room Cold-Start Verification
+│   └── EVOLVE.md                    # Incremental mode: Evolve Loop / Anti-Doc-Rot
+├── core/                            # Pure Python 3, zero-dependency meta toolchain
+│   ├── scaffold.py                  # Scaffold a target Agent-native Domain Kit from the five archetypes
+│   ├── lint_kit.py                  # Meta-gate 1: hygiene, bloat, dead links/images, structure
+│   ├── check_cli_contract.py        # Meta-gate 2: CLI help and non-zero failure exit codes
+│   └── cold_start_sandbox.py        # Clean-room sandbox generator (physically isolated context)
+└── archetypes/                      # Five workflow architecture templates
+    ├── 01-interactive-studio/       # Interactive studio (creative / audiovisual / multimodal)
+    ├── 02-headless-pipeline/        # Unattended automation line (batch / content radar)
+    ├── 03-code-factory/             # Software and interactive product factory (apps / plugins / games)
+    ├── 04-research-synthesis/       # Intelligence and research engine (sourcing / data / research)
+    └── 05-audit-hardening/          # Compliance, refactor, and security audit kit
 ```
 
-## 快速上手
+## Quick Start
 
-### 方式一：直接让 Coding Agent 驱动（推荐）
+### Option 1: Let a coding agent drive (recommended)
 
-在你的源项目或工作区里打开任意 Coding Agent，发送一句话：
+Open any coding agent in your source project or workspace and send:
 
-> 请读取 `<temper路径>/AGENTS.md`，使用 `Init` 模式把当前目录的项目沉淀为一个标准垂类套件，先执行阶段 1 盘点并停下来让我确认。
+> Read `<temper-path>/AGENTS.md`, then use `Init` mode to distill the current project into a standard Agent-native Domain Kit. Start with Stage 1 inventory and stop for my confirmation.
 
-### 方式二：安装为 Skill
+Core playbooks under `playbooks/` are currently maintained in Chinese. Mainstream coding agents can read and execute them cross-lingually, or invoke them bilingually as needed.
 
-将 `plugin/skills/temper/` 复制到你的 Agent Skill 目录，通过环境变量 `TEMPER_HOME` 指向本仓库根目录，在任意目录触发 `/temper`。
+### Option 2: Install as a Skill
 
-### 方式三：手动调用底层元工具链
+Copy `plugin/skills/temper/` into your agent's skill directory, point the `TEMPER_HOME` environment variable at this repository's root, then trigger `/temper` from any directory.
+
+### Option 3: Call the meta toolchain directly
 
 ```bash
-# 1. 从 5 大原型中脚手架生成一个新套件
+# 1. Scaffold a new kit from one of the five archetypes
 python core/scaffold.py --archetype 02-headless-pipeline --name "AI Radar" --slug ai-radar --out ../ai-radar-kit
 
-# 2. 对目标套件运行元硬门禁（也可直接校验 Temper 自身）
+# 2. Run the meta hard gates against the target kit (or against Temper itself)
 python core/lint_kit.py --target ../ai-radar-kit
 python core/check_cli_contract.py --target ../ai-radar-kit
 
-# 3. 导出物理隔离的净室沙盒，准备冷启动验收
+# 3. Export a physically isolated clean-room sandbox for Cold-Start Verification
 python core/cold_start_sandbox.py --target ../ai-radar-kit
 ```
 
-## 5 大工作流原型速览
+## Five workflow archetypes at a glance
 
-详见 [archetypes/README.md](archetypes/README.md)。
+See [archetypes/README.md](archetypes/README.md).
 
-| 原型 | 典型场景 | 核心机制 |
+| Archetype | Typical use | Core mechanism |
 | :--- | :--- | :--- |
-| `01-interactive-studio` | 视频/3D/设计/音频制作 | 风格资产库 + 预览关键帧 + 强人工确认断点（HITL） |
-| `02-headless-pipeline` | 定时采集/内容产线/批处理 | 纯文本文件契约 + 两轮熔断 + 非对称净室审查 |
-| `03-code-factory` | 软件/浏览器插件/小游戏 | Spec 先行 + 构建/冒烟硬门禁 + 交互体感人工验收 |
-| `04-research-synthesis` | 选品/竞品分析/财务研报 | 证据溯源账本 + 反幻觉引文门禁 + 数据脚本分离 |
-| `05-audit-hardening` | 合规预检/代码审计/存量改造 | 只读扫描 -> 结构化风险清单 -> 签字授权 -> 变更复验 |
+| `01-interactive-studio` | Video / 3D / design / audio | Style asset library + preview keyframes + hard HITL checkpoints |
+| `02-headless-pipeline` | Scheduled ingest / content lines / batch jobs | Plain-text file contracts + Two-Strike Circuit Breaker + asymmetric clean-room review |
+| `03-code-factory` | Software / browser extensions / games | Spec-first + build/smoke hard gates + human UX acceptance |
+| `04-research-synthesis` | Product sourcing / competitive analysis / financial research | Evidence ledger + anti-hallucination citation gates + data scripts kept separate |
+| `05-audit-hardening` | Compliance pre-check / code audit / brownfield work | Read-only scan → structured risk list → signed authorization → change re-verification |
 
-## 依赖要求
+## Requirements
 
-- Python `3.10+`（仅使用标准库，零第三方依赖，Windows / macOS / Linux 原生通用）
-- Git（用于伤疤考古时读取提交历史）
+- Python `3.10+` (stdlib only, zero third-party dependencies; works natively on Windows, macOS, and Linux)
+- Git (used during Scar Archaeology to read commit history)
